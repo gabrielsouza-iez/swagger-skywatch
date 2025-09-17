@@ -1,0 +1,6 @@
+docker run --rm -d \                                                       125 ✘  at 10:39:17   
+  -p 192.168.1.28:8080:80 \
+  -v ./html:/usr/share/nginx/html:ro \
+  -v ./nginx.conf:/etc/nginx/nginx.conf:ro \
+  --name swagger-skywatch \
+  nginx:latest

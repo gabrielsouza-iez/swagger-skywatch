@@ -1,0 +1,712 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "cliente/fabrica.proto",
+    "version": "version not set"
+  },
+  "tags": [
+    {
+      "name": "AdminSkywatchServico"
+    },
+    {
+      "name": "SolicitacaoServico"
+    }
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "paths": {
+    "/admin-skywatch/api/atualizar/sonda-skywatch": {
+      "put": {
+        "summary": "Atualiza a sonda no esquema de fabrica",
+        "operationId": "AdminSkywatchServico_AtualizarSondaFabrica",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "type": "object",
+              "properties": {}
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/googlerpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/clienteGrpcAtualizarSondaFabricaRequisicao"
+            }
+          }
+        ],
+        "tags": [
+          "AdminSkywatchServico"
+        ]
+      }
+    },
+    "/admin-skywatch/api/contar/solicitacoes-por-status": {
+      "get": {
+        "summary": "Faz a contagem dos status de todas as solicitações de sondas",
+        "operationId": "SolicitacaoServico_ContarSolicitacoesPorStatus",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/clienteGrpcContarSolicitacoesPorStatusResposta"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/googlerpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "uuidAssinante",
+            "description": "Identificador único do assinante",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "SolicitacaoServico"
+        ]
+      }
+    },
+    "/admin-skywatch/api/criar/solicitacao": {
+      "post": {
+        "summary": "Criar uma solicitação de sonda",
+        "operationId": "SolicitacaoServico_CriarSolicitacaoSonda",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "type": "object",
+              "properties": {}
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/googlerpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/clienteGrpcCriarSolicitacaoSondaRequisicao"
+            }
+          }
+        ],
+        "tags": [
+          "SolicitacaoServico"
+        ]
+      }
+    },
+    "/admin-skywatch/api/criar/sonda-protheus/{macOriginal}": {
+      "get": {
+        "summary": "Rota para criar uma nova sonda no Protheus",
+        "operationId": "AdminSkywatchServico_CriarSondaProtheus",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "type": "object",
+              "properties": {}
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/googlerpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "macOriginal",
+            "description": "Mac original para busca no esquema de fabrica para inserção no banco do protheus",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "AdminSkywatchServico"
+        ]
+      }
+    },
+    "/admin-skywatch/api/criar/sonda-skywatch/{macOriginal}": {
+      "get": {
+        "summary": "Rota para criar uma nova sonda no Skywatch",
+        "operationId": "AdminSkywatchServico_CriarSondaSkywatch",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "type": "object",
+              "properties": {}
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/googlerpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "macOriginal",
+            "description": "Mac original da sonda",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "uuidAssinante",
+            "description": "Identificador único do assinante",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "AdminSkywatchServico"
+        ]
+      }
+    },
+    "/admin-skywatch/api/criar/sonda/{macOriginal}": {
+      "get": {
+        "summary": "Rota para criar uma nova sonda",
+        "operationId": "AdminSkywatchServico_CriarSonda",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "type": "object",
+              "properties": {}
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/googlerpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "macOriginal",
+            "description": "Mac original da sonda",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "uuidAssinante",
+            "description": "Identificador único do assinante",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "AdminSkywatchServico"
+        ]
+      }
+    },
+    "/admin-skywatch/api/ler/perfil": {
+      "get": {
+        "operationId": "AdminSkywatchServico_LerPerfil",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/clienteGrpcLerPerfilResposta"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/googlerpcStatus"
+            }
+          }
+        },
+        "tags": [
+          "AdminSkywatchServico"
+        ]
+      }
+    },
+    "/admin-skywatch/api/listar/logs/{displayTimezone}": {
+      "get": {
+        "summary": "Listar logs do sistemas",
+        "operationId": "AdminSkywatchServico_ListarLogs",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/clienteGrpcListarLogsResposta"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/googlerpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "displayTimezone",
+            "description": "Timezone para exibição (ex: \"America/Sao_Paulo\")",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "uuidAssinante",
+            "description": "Identificador único do assinante",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "AdminSkywatchServico"
+        ]
+      }
+    },
+    "/admin-skywatch/api/listar/solicitacoes/{displayTimezone}/{cursor}/{tamanhoPagina}": {
+      "get": {
+        "summary": "Lista todas as solicitações de sonda de forma paginada",
+        "operationId": "SolicitacaoServico_ListarSolicitacoesSondas",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/clienteGrpcListarSolicitacoesSondasResposta"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/googlerpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "displayTimezone",
+            "description": "Timezone para exibição (ex: \"America/Sao_Paulo\")",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "cursor",
+            "description": "Posição atual da paginação",
+            "in": "path",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "tamanhoPagina",
+            "description": "Quantidade de registros por página",
+            "in": "path",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "uuidAssinante",
+            "description": "Identificador único do assinante",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "ordenarPor",
+            "description": "Filtro para ordenação da tabela",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "ORDENAR_POR_INVALIDA",
+              "NOME",
+              "DATA_CRIACAO",
+              "QUANTIDADE",
+              "STATUS"
+            ],
+            "default": "ORDENAR_POR_INVALIDA"
+          },
+          {
+            "name": "tipoOrdenacao",
+            "description": "Define se a ordenação selecionada vai ser ASC ou DESC\n\n - TIPO_ORDENACAO_INVALIDO: Enum errado\n - DESC: Ordem decrescente\n - ASC: Ordem crescente",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "TIPO_ORDENACAO_INVALIDO",
+              "DESC",
+              "ASC"
+            ],
+            "default": "TIPO_ORDENACAO_INVALIDO"
+          }
+        ],
+        "tags": [
+          "SolicitacaoServico"
+        ]
+      }
+    },
+    "/admin-skywatch/api/teste-sonda/{macOriginal}": {
+      "get": {
+        "summary": "Rota que o front precisa ler de 30 em 30s até que o MAC seja validado",
+        "operationId": "AdminSkywatchServico_TesteSonda",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/clienteGrpcTesteSondaResposta"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/googlerpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "macOriginal",
+            "description": "Mac original da sonda",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "uuidAssinante",
+            "description": "Identificador único do assinante",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "AdminSkywatchServico"
+        ]
+      }
+    },
+    "/admin-skywatch/api/validar/retomar-sonda/{macOriginal}": {
+      "get": {
+        "summary": "Retoma o processo de validação da sonda em caso de inconvenientes externos",
+        "operationId": "AdminSkywatchServico_RetomarValidacao",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/clienteGrpcRetomarValidacaoResposta"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/googlerpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "macOriginal",
+            "description": "Mac original da sonda",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "uuidAssinante",
+            "description": "Identificador único do assinante",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "AdminSkywatchServico"
+        ]
+      }
+    },
+    "/admin-skywatch/api/validar/sonda/{macOriginal}": {
+      "get": {
+        "summary": "Rota que a sonda irá acessar para validar e criar sonda no esquema de fabrica",
+        "operationId": "AdminSkywatchServico_ValidarSondaProtheus",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "type": "object",
+              "properties": {}
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/googlerpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "macOriginal",
+            "description": "Mac original da sonda",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "uuidAssinante",
+            "description": "Identificador único do assinante",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "AdminSkywatchServico"
+        ]
+      }
+    }
+  },
+  "definitions": {
+    "ListarLogsRespostaLogs": {
+      "type": "object",
+      "properties": {
+        "motivo": {
+          "type": "string"
+        },
+        "dataHora": {
+          "type": "string"
+        },
+        "hwaddr": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        }
+      }
+    },
+    "ListarSolicitacoesSondasRespostaSolicitacoes": {
+      "type": "object",
+      "properties": {
+        "uuid": {
+          "type": "string",
+          "title": "Identificador único da solicitação"
+        },
+        "nome": {
+          "type": "string",
+          "title": "Nome da cliente que fez a solicitação"
+        },
+        "quantidade": {
+          "type": "integer",
+          "format": "int32",
+          "title": "Quantidade da sonda"
+        },
+        "status": {
+          "type": "string",
+          "title": "Status da solicitação"
+        },
+        "dataCriacao": {
+          "type": "string",
+          "title": "Data da criação da solicitação"
+        }
+      }
+    },
+    "clienteGrpcAtualizarSondaFabricaRequisicao": {
+      "type": "object",
+      "properties": {
+        "uuidAssinante": {
+          "type": "string",
+          "title": "Identificador único do assinante"
+        },
+        "macOriginal": {
+          "type": "string",
+          "title": "MAC original para busca no banco de dados"
+        },
+        "macNovo": {
+          "type": "string",
+          "title": "mac address da sonda"
+        }
+      }
+    },
+    "clienteGrpcContarSolicitacoesPorStatusResposta": {
+      "type": "object",
+      "properties": {
+        "totalPendente": {
+          "type": "integer",
+          "format": "int32",
+          "title": "Total de solicitações pendentes"
+        },
+        "totalAndamento": {
+          "type": "integer",
+          "format": "int32",
+          "title": "Total de solicitações em andamento"
+        },
+        "totalFinalizada": {
+          "type": "integer",
+          "format": "int32",
+          "title": "Total de solicitações finalizadas"
+        },
+        "totalRejeitada": {
+          "type": "integer",
+          "format": "int32",
+          "title": "Total de solicitações rejeitadas"
+        }
+      }
+    },
+    "clienteGrpcCriarSolicitacaoSondaRequisicao": {
+      "type": "object",
+      "properties": {
+        "uuidAssinante": {
+          "type": "string",
+          "title": "Identificador único do assinante"
+        },
+        "quantidade": {
+          "type": "integer",
+          "format": "int32",
+          "title": "Quantidade de sondas solicitadas"
+        }
+      }
+    },
+    "clienteGrpcLerPerfilResposta": {
+      "type": "object",
+      "properties": {
+        "permissions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "clienteGrpcListarLogsResposta": {
+      "type": "object",
+      "properties": {
+        "logs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/ListarLogsRespostaLogs"
+          }
+        }
+      }
+    },
+    "clienteGrpcListarSolicitacoesSondasRequisicaoOrdenarPor": {
+      "type": "string",
+      "enum": [
+        "ORDENAR_POR_INVALIDA",
+        "NOME",
+        "DATA_CRIACAO",
+        "QUANTIDADE",
+        "STATUS"
+      ],
+      "default": "ORDENAR_POR_INVALIDA"
+    },
+    "clienteGrpcListarSolicitacoesSondasRequisicaoTipoOrdenacao": {
+      "type": "string",
+      "enum": [
+        "TIPO_ORDENACAO_INVALIDO",
+        "DESC",
+        "ASC"
+      ],
+      "default": "TIPO_ORDENACAO_INVALIDO",
+      "description": "- TIPO_ORDENACAO_INVALIDO: Enum errado\n - DESC: Ordem decrescente\n - ASC: Ordem crescente",
+      "title": "Enum para definir ordem de listagem"
+    },
+    "clienteGrpcListarSolicitacoesSondasResposta": {
+      "type": "object",
+      "properties": {
+        "solicitacoes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/ListarSolicitacoesSondasRespostaSolicitacoes"
+          },
+          "title": "Lista de solicitações"
+        },
+        "totalSolicitacoes": {
+          "type": "integer",
+          "format": "int32",
+          "title": "Total de solicitações no banco"
+        },
+        "totalPaginas": {
+          "type": "integer",
+          "format": "int32",
+          "title": "Total de páginas"
+        }
+      }
+    },
+    "clienteGrpcRetomarValidacaoResposta": {
+      "type": "object",
+      "properties": {
+        "validacao": {
+          "type": "boolean"
+        }
+      }
+    },
+    "clienteGrpcTesteSondaResposta": {
+      "type": "object",
+      "properties": {
+        "validacao": {
+          "type": "boolean",
+          "title": "Indica se o mac address foi verificado"
+        }
+      }
+    },
+    "googlerpcStatus": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "message": {
+          "type": "string"
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/protobufAny"
+          }
+        }
+      }
+    },
+    "protobufAny": {
+      "type": "object",
+      "properties": {
+        "@type": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": {}
+    }
+  }
+}

@@ -1,0 +1,1002 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "cliente/sso.proto",
+    "version": "version not set"
+  },
+  "tags": [
+    {
+      "name": "GerenciamentoServico"
+    }
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "paths": {
+    "/skywatch/api/atualizar/empresa": {
+      "put": {
+        "summary": "Atualizar uma empresa",
+        "operationId": "GerenciamentoServico_AtualizarEmpresa",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "type": "object",
+              "properties": {}
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/googlerpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/clienteGrpcAtualizarEmpresaRequisicao"
+            }
+          }
+        ],
+        "tags": [
+          "GerenciamentoServico"
+        ]
+      }
+    },
+    "/skywatch/api/atualizar/usuario": {
+      "put": {
+        "summary": "Atualiza as informações de um usuário",
+        "operationId": "GerenciamentoServico_AtualizarUsuario",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "type": "object",
+              "properties": {}
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/googlerpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/clienteGrpcAtualizarUsuarioRequisicao"
+            }
+          }
+        ],
+        "tags": [
+          "GerenciamentoServico"
+        ]
+      }
+    },
+    "/skywatch/api/criar/empresa": {
+      "post": {
+        "summary": "Admin\nCriar novo grupo(keycloak) e nova empresa(gateway)",
+        "operationId": "GerenciamentoServico_CriarEmpresa",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/clienteGrpcCriarGrupoResposta"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/googlerpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/clienteGrpcCriarGrupoRequisicao"
+            }
+          }
+        ],
+        "tags": [
+          "GerenciamentoServico"
+        ]
+      }
+    },
+    "/skywatch/api/criar/usuario": {
+      "post": {
+        "summary": "Cria um novo usuário",
+        "operationId": "GerenciamentoServico_CriarUsuario",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "type": "object",
+              "properties": {}
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/googlerpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/clienteGrpcCriarUsuarioRequisicao"
+            }
+          }
+        ],
+        "tags": [
+          "GerenciamentoServico"
+        ]
+      }
+    },
+    "/skywatch/api/ler/empresa/{uuidEmpresa}": {
+      "get": {
+        "summary": "Buscar os dados da empresa com base no seu identificador único",
+        "operationId": "GerenciamentoServico_LerDadosEmpresa",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/clienteGrpcLerDadosEmpresaResposta"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/googlerpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "uuidEmpresa",
+            "description": "Identificador único da empresa",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "GerenciamentoServico"
+        ]
+      }
+    },
+    "/skywatch/api/ler/grupo-usuario": {
+      "get": {
+        "summary": "Busca o grupo e subgrupos onde o usuário está inserido",
+        "operationId": "GerenciamentoServico_LerGrupoUsuario",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/clienteGrpcLerGrupoUsuarioResposta"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/googlerpcStatus"
+            }
+          }
+        },
+        "tags": [
+          "GerenciamentoServico"
+        ]
+      }
+    },
+    "/skywatch/api/ler/perfil": {
+      "get": {
+        "operationId": "GerenciamentoServico_LerPerfil",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/clienteGrpcLerPerfilResposta"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/googlerpcStatus"
+            }
+          }
+        },
+        "tags": [
+          "GerenciamentoServico"
+        ]
+      }
+    },
+    "/skywatch/api/ler/usuario/{uuidUsuario}": {
+      "get": {
+        "summary": "Busca as informações de um usuário com base no seu identificador único UUID",
+        "operationId": "GerenciamentoServico_LerUsuario",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/clienteGrpcLerUsuarioResposta"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/googlerpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "uuidUsuario",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "GerenciamentoServico"
+        ]
+      }
+    },
+    "/skywatch/api/listar/dados-empresa/{cursor}/{tamanhoPagina}": {
+      "get": {
+        "summary": "Buscar os dados da empresa com base no seu identificador único",
+        "operationId": "GerenciamentoServico_ListarDadosEmpresas",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/clienteGrpcListarDadosEmpresasResposta"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/googlerpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "cursor",
+            "description": "Posição atual da paginação",
+            "in": "path",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "tamanhoPagina",
+            "description": "Quantidade de registros por página",
+            "in": "path",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "nomeEmpresa",
+            "description": "Filtragem pelo nome da empresa",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "ordenarPor",
+            "description": "Filtro para ordenação da tabela",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "ORDENAR_POR_INVALIDA",
+              "NOME_EMPRESA",
+              "NOME_COMERCIAL",
+              "EMAIL_COMERCIAL",
+              "NOME_TECNICO",
+              "EMAIL_TECNICO"
+            ],
+            "default": "ORDENAR_POR_INVALIDA"
+          },
+          {
+            "name": "tipoOrdenacao",
+            "description": "Define se a ordenação selecionada vai ser ASC ou DESC\n\n - TIPO_ORDENACAO_INVALIDO: Enum errado\n - DESC: Ordem decrescente\n - ASC: Ordem crescente",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "TIPO_ORDENACAO_INVALIDO",
+              "DESC",
+              "ASC"
+            ],
+            "default": "TIPO_ORDENACAO_INVALIDO"
+          }
+        ],
+        "tags": [
+          "GerenciamentoServico"
+        ]
+      }
+    },
+    "/skywatch/api/listar/grupos": {
+      "get": {
+        "summary": "Lista todos os grupos do keycloak",
+        "operationId": "GerenciamentoServico_ListarGrupos",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/clienteGrpcListarGruposResposta"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/googlerpcStatus"
+            }
+          }
+        },
+        "tags": [
+          "GerenciamentoServico"
+        ]
+      }
+    },
+    "/skywatch/api/listar/grupos/usuarios/{cursor}/{tamanhoPagina}": {
+      "get": {
+        "summary": "Listar usuários de um grupo (incluindo subgrupos)",
+        "operationId": "GerenciamentoServico_ListarUsuariosGrupo",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/clienteGrpcListarUsuariosGrupoResposta"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/googlerpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "cursor",
+            "description": "Para paginação",
+            "in": "path",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "tamanhoPagina",
+            "description": "Para paginação",
+            "in": "path",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "uuidGrupo",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "ordenarPor",
+            "description": "Filtro para ordenação da tabela",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "NOME",
+              "EMAIL",
+              "NOME_GRUPO",
+              "DATA_CRIACAO"
+            ],
+            "default": "NOME"
+          },
+          {
+            "name": "tipoOrdenacao",
+            "description": "Define se a ordenação selecionada vai ser ASC ou DESC\n\n - UNKOWN: Enum errado\n - DESC: Ordem decrescente\n - ASC: Ordem crescente",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "UNKOWN",
+              "DESC",
+              "ASC"
+            ],
+            "default": "UNKOWN"
+          }
+        ],
+        "tags": [
+          "GerenciamentoServico"
+        ]
+      }
+    },
+    "/skywatch/api/vincular/probe-empresa": {
+      "put": {
+        "summary": "Vincula uma lista de probes a uma empresa",
+        "operationId": "GerenciamentoServico_VincularProbesEmpresa",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "type": "object",
+              "properties": {}
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/googlerpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/clienteGrpcVincularProbesEmpresaRequisicao"
+            }
+          }
+        ],
+        "tags": [
+          "GerenciamentoServico"
+        ]
+      }
+    }
+  },
+  "definitions": {
+    "CriarGrupoRequisicaoAdminGreatek": {
+      "type": "object",
+      "properties": {
+        "cnpj": {
+          "type": "string"
+        },
+        "razaoSocial": {
+          "type": "string"
+        },
+        "nomeFantasia": {
+          "type": "string"
+        },
+        "telefone": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "responsavelComercial": {
+          "$ref": "#/definitions/clienteGrpcResponsavelComercial"
+        },
+        "responsavelTecnico": {
+          "$ref": "#/definitions/clienteGrpcResponsavelTecnico"
+        },
+        "nomeSubgrupo": {
+          "type": "string"
+        },
+        "nomeGrupoRaiz": {
+          "type": "string"
+        }
+      },
+      "title": "Modelo de requisição caso usuário seja admin_greatek"
+    },
+    "CriarGrupoRequisicaoAdminUsuario": {
+      "type": "object",
+      "properties": {
+        "nomeSubgrupo": {
+          "type": "string"
+        }
+      },
+      "title": "Modelo de requisição caso usuário seja admin_cliente"
+    },
+    "CriarUsuarioRequisicaoUser": {
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string"
+        },
+        "primeiroNome": {
+          "type": "string"
+        }
+      }
+    },
+    "LerGrupoUsuarioRespostaSubgrupo": {
+      "type": "object",
+      "properties": {
+        "uuidSubgrupo": {
+          "type": "string"
+        },
+        "nome": {
+          "type": "string"
+        },
+        "caminho": {
+          "type": "string"
+        }
+      }
+    },
+    "ListarDadosEmpresasRespostaEmpresas": {
+      "type": "object",
+      "properties": {
+        "uuidEmpresa": {
+          "type": "string",
+          "title": "Identificador único da empresa"
+        },
+        "uuidGrupo": {
+          "type": "string",
+          "title": "Identificador único da empresa no keycloak"
+        },
+        "nomeEmpresa": {
+          "type": "string",
+          "title": "Nome da empresa"
+        },
+        "status": {
+          "type": "string",
+          "description": "Status da empresa. ATIVO ou DESATIVADO."
+        },
+        "cnpj": {
+          "type": "string"
+        },
+        "razaoSocial": {
+          "type": "string"
+        },
+        "nomeFantasia": {
+          "type": "string"
+        },
+        "telefone": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "responsavelComercial": {
+          "$ref": "#/definitions/clienteGrpcResponsavelComercial"
+        },
+        "responsavelTecnico": {
+          "$ref": "#/definitions/clienteGrpcResponsavelTecnico"
+        }
+      }
+    },
+    "ListarUsuariosGrupoRespostaUsuarioGrupo": {
+      "type": "object",
+      "properties": {
+        "uuidUsuario": {
+          "type": "string"
+        },
+        "username": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "nome": {
+          "type": "string"
+        },
+        "ativo": {
+          "type": "boolean"
+        },
+        "dataCriacao": {
+          "type": "string"
+        },
+        "nomeGrupo": {
+          "type": "string",
+          "title": "Nome do grupo ao qual pertence diretamente"
+        },
+        "uuidGrupo": {
+          "type": "string",
+          "title": "UUID do grupo ao qual pertence diretamente"
+        }
+      }
+    },
+    "clienteGrpcAtualizarEmpresaRequisicao": {
+      "type": "object",
+      "properties": {
+        "uuidEmpresa": {
+          "type": "string"
+        },
+        "telefone": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "responsavelComercial": {
+          "$ref": "#/definitions/clienteGrpcResponsavelComercial"
+        },
+        "responsavelTecnico": {
+          "$ref": "#/definitions/clienteGrpcResponsavelTecnico"
+        }
+      }
+    },
+    "clienteGrpcAtualizarUsuarioRequisicao": {
+      "type": "object",
+      "properties": {
+        "uuidUsuario": {
+          "type": "string"
+        },
+        "nome": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "ativo": {
+          "type": "boolean"
+        },
+        "exclusaoSolicitada": {
+          "type": "boolean"
+        }
+      }
+    },
+    "clienteGrpcCriarEmpresaGatewayResposta": {
+      "type": "object",
+      "properties": {
+        "uuidAssinante": {
+          "type": "string"
+        },
+        "nomeEmpresa": {
+          "type": "string"
+        }
+      }
+    },
+    "clienteGrpcCriarGrupoRequisicao": {
+      "type": "object",
+      "properties": {
+        "criacaoAdmGreatek": {
+          "$ref": "#/definitions/CriarGrupoRequisicaoAdminGreatek"
+        },
+        "criacaoAdmUsuario": {
+          "$ref": "#/definitions/CriarGrupoRequisicaoAdminUsuario"
+        }
+      }
+    },
+    "clienteGrpcCriarGrupoResposta": {
+      "type": "object",
+      "properties": {
+        "uuidGrupo": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        }
+      }
+    },
+    "clienteGrpcCriarUsuarioRequisicao": {
+      "type": "object",
+      "properties": {
+        "usuario": {
+          "$ref": "#/definitions/CriarUsuarioRequisicaoUser"
+        },
+        "nomeGrupo": {
+          "type": "string"
+        },
+        "usuarioTecnico": {
+          "type": "boolean"
+        }
+      }
+    },
+    "clienteGrpcLerDadosEmpresaResposta": {
+      "type": "object",
+      "properties": {
+        "uuidEmpresa": {
+          "type": "string",
+          "title": "Identificador único do assinante"
+        },
+        "nome": {
+          "type": "string",
+          "title": "Nome da empresa"
+        },
+        "status": {
+          "type": "string",
+          "title": "Status da empresa. ATIVO ou DESATIVADO. // TODO: Setar os clientes no banco como ATIVO todos"
+        },
+        "cnpj": {
+          "type": "string"
+        },
+        "razaoSocial": {
+          "type": "string"
+        },
+        "nomeFantasia": {
+          "type": "string"
+        },
+        "telefone": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "responsavelComercial": {
+          "$ref": "#/definitions/clienteGrpcResponsavelComercial"
+        },
+        "responsavelTecnico": {
+          "$ref": "#/definitions/clienteGrpcResponsavelTecnico"
+        },
+        "logo": {
+          "type": "string",
+          "format": "byte"
+        }
+      },
+      "title": "Resposta contendo as informações do assinante"
+    },
+    "clienteGrpcLerGrupoUsuarioResposta": {
+      "type": "object",
+      "properties": {
+        "grupos": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/clienteGrpcLerGrupoUsuarioRespostaGrupos"
+          }
+        }
+      }
+    },
+    "clienteGrpcLerGrupoUsuarioRespostaGrupos": {
+      "type": "object",
+      "properties": {
+        "uuidGrupo": {
+          "type": "string"
+        },
+        "nome": {
+          "type": "string"
+        },
+        "caminho": {
+          "type": "string"
+        },
+        "subgrupos": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/LerGrupoUsuarioRespostaSubgrupo"
+          }
+        }
+      }
+    },
+    "clienteGrpcLerPerfilResposta": {
+      "type": "object",
+      "properties": {
+        "permissions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "clienteGrpcLerUsuarioResposta": {
+      "type": "object",
+      "properties": {
+        "uuidUsuario": {
+          "type": "string"
+        },
+        "username": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "nome": {
+          "type": "string"
+        },
+        "ativo": {
+          "type": "boolean"
+        },
+        "dataCriacao": {
+          "type": "string"
+        },
+        "nomeGrupo": {
+          "type": "string",
+          "title": "Nome do grupo ao qual pertence diretamente"
+        },
+        "uuidGrupo": {
+          "type": "string",
+          "title": "UUID do grupo ao qual pertence diretamente"
+        }
+      }
+    },
+    "clienteGrpcListarDadosEmpresasRequisicaoOrdenarPor": {
+      "type": "string",
+      "enum": [
+        "ORDENAR_POR_INVALIDA",
+        "NOME_EMPRESA",
+        "NOME_COMERCIAL",
+        "EMAIL_COMERCIAL",
+        "NOME_TECNICO",
+        "EMAIL_TECNICO"
+      ],
+      "default": "ORDENAR_POR_INVALIDA"
+    },
+    "clienteGrpcListarDadosEmpresasRequisicaoTipoOrdenacao": {
+      "type": "string",
+      "enum": [
+        "TIPO_ORDENACAO_INVALIDO",
+        "DESC",
+        "ASC"
+      ],
+      "default": "TIPO_ORDENACAO_INVALIDO",
+      "description": "- TIPO_ORDENACAO_INVALIDO: Enum errado\n - DESC: Ordem decrescente\n - ASC: Ordem crescente",
+      "title": "Enum para definir ordem de listagem"
+    },
+    "clienteGrpcListarDadosEmpresasResposta": {
+      "type": "object",
+      "properties": {
+        "empresas": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/ListarDadosEmpresasRespostaEmpresas"
+          },
+          "title": "Lista de empresas"
+        },
+        "totalPaginas": {
+          "type": "integer",
+          "format": "int32",
+          "title": "Total de páginas disponíveis"
+        },
+        "totalItens": {
+          "type": "integer",
+          "format": "int32",
+          "title": "Total de itens encontrados"
+        }
+      }
+    },
+    "clienteGrpcListarGruposResposta": {
+      "type": "object",
+      "properties": {
+        "grupos": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/clienteGrpcListarGruposRespostaGrupos"
+          }
+        }
+      }
+    },
+    "clienteGrpcListarGruposRespostaGrupos": {
+      "type": "object",
+      "properties": {
+        "uuidGrupo": {
+          "type": "string"
+        },
+        "nome": {
+          "type": "string"
+        }
+      }
+    },
+    "clienteGrpcListarUsuariosGrupoRequisicaoOrdenarPor": {
+      "type": "string",
+      "enum": [
+        "NOME",
+        "EMAIL",
+        "NOME_GRUPO",
+        "DATA_CRIACAO"
+      ],
+      "default": "NOME"
+    },
+    "clienteGrpcListarUsuariosGrupoRequisicaoTipoOrdenacao": {
+      "type": "string",
+      "enum": [
+        "UNKOWN",
+        "DESC",
+        "ASC"
+      ],
+      "default": "UNKOWN",
+      "description": "- UNKOWN: Enum errado\n - DESC: Ordem decrescente\n - ASC: Ordem crescente",
+      "title": "Enum para definir ordem de listagem"
+    },
+    "clienteGrpcListarUsuariosGrupoResposta": {
+      "type": "object",
+      "properties": {
+        "usuarios": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/ListarUsuariosGrupoRespostaUsuarioGrupo"
+          }
+        },
+        "totalUsuarios": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "totalPaginas": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "cursorAtual": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    },
+    "clienteGrpcResponsavelComercial": {
+      "type": "object",
+      "properties": {
+        "nomeComercial": {
+          "type": "string"
+        },
+        "emailComercial": {
+          "type": "string"
+        },
+        "telefoneComercial": {
+          "type": "string"
+        }
+      }
+    },
+    "clienteGrpcResponsavelTecnico": {
+      "type": "object",
+      "properties": {
+        "nomeTecnico": {
+          "type": "string"
+        },
+        "emailTecnico": {
+          "type": "string"
+        },
+        "telefoneTecnico": {
+          "type": "string"
+        }
+      }
+    },
+    "clienteGrpcVincularProbesEmpresaRequisicao": {
+      "type": "object",
+      "properties": {
+        "uuidEmpresa": {
+          "type": "string"
+        },
+        "macAddress": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "googlerpcStatus": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "message": {
+          "type": "string"
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/protobufAny"
+          }
+        }
+      }
+    },
+    "protobufAny": {
+      "type": "object",
+      "properties": {
+        "@type": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": {}
+    }
+  }
+}
